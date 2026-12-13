@@ -43,7 +43,9 @@ def main(arguments: list[str] | None = None) -> int:
             minutes_by_topic = summarize(sessions)
             for topic, minutes in minutes_by_topic.items():
                 print(f"{topic}: {minutes} min")
-            print(f"Total: {sum(minutes_by_topic.values())} min ({len(sessions)} sesiones)")
+            session_count = len(sessions)
+            session_label = "sesión" if session_count == 1 else "sesiones"
+            print(f"Total: {sum(minutes_by_topic.values())} min ({session_count} {session_label})")
         return 0
     except (OSError, ValueError) as error:
         print(f"Error: {error}", file=sys.stderr)
